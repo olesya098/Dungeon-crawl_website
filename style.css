@@ -1,0 +1,354 @@
+/*
+  style.css - ВНЕШНИЙ ВИД сайта (повторяет стиль игры).
+  CSS пишется так:   селектор { свойство: значение; }
+    селектор - кого красим (.card = все элементы с class="card", #top = элемент с id="top", h1 = все h1)
+    свойство - что меняем (цвет, размер, отступ...)
+
+  Цвета ниже сняты прямо со скриншотов игры.
+*/
+
+/* ---------- ПЕРЕМЕННЫЕ: цвета в одном месте ----------
+   Поменяешь тут цвет - он изменится по всему сайту. Использование: var(--gold) */
+:root {
+  --bg:        #000000;   /* фон страницы (в игре чёрный) */
+  --panel:     #261909;   /* коричневая панель окон */
+  --frame:     #180e08;   /* тёмная вставка внутри панели (карточки, поля) */
+  --frame-line:#56412c;   /* коричневая рамка вставок */
+  --gold:      #eac958;   /* золотой: заголовки */
+  --cream:     #d2be96;   /* бежевый: описания */
+  --white:     #ffffff;
+  --btn:       #323850;   /* синяя кнопка: цвет лицевой стороны */
+  --btn-light: #717da6;   /* светлая кромка кнопки (сверху и слева) */
+  --btn-dark:  #151823;   /* тёмная кромка кнопки (снизу и справа) */
+  --green:     #91da7b;   /* зелёная рамка надетого скина */
+  --red:       #e0605a;   /* ошибки */
+}
+
+/* ---------- ОБЩЕЕ ---------- */
+
+/* * = все элементы. border-box: ширина считается вместе с рамкой (так проще считать размеры) */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }           /* плавная прокрутка по якорям */
+
+body {
+  margin: 0;                                /* убираем стандартные отступы браузера */
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "Press Start 2P", monospace; /* пиксельный шрифт, запасной - моноширинный */
+  font-size: 12px;
+  line-height: 1.9;                         /* расстояние между строками */
+  image-rendering: pixelated;               /* картинки при увеличении не мылятся, а остаются пиксельными */
+}
+
+/* Все картинки остаются чёткими пикселями */
+img { image-rendering: pixelated; max-width: 100%; }
+
+a { color: var(--gold); text-decoration: none; }
+
+/* Атрибут hidden обычно прячет элемент, но display:flex/block его перебивает.
+   Эта строка гарантирует: hidden всегда прячет. */
+[hidden] { display: none !important; }
+
+/* ---------- ТЕКСТ С ЧЁРНОЙ ОБВОДКОЙ, как надписи в игре ----------
+   Обводку делают четыре тени, сдвинутые в разные стороны. Класс-помощник: добавь его любому тексту. */
+.outline, .title, .block-title, .modal-title, .pixel-btn, .tab, .logo, .skin-name, figcaption {
+  text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000,
+               2px 2px #000, -2px -2px #000, 2px -2px #000, -2px 2px #000;
+}
+
+/* ---------- КНОПКА В СТИЛЕ ИГРЫ ----------
+   Лицевая сторона сине-серая. Верх и левый край светлые, низ и правый тёмные: получается объём.
+   При нажатии кромки меняются местами: кнопка "вдавливается". */
+.pixel-btn {
+  display: inline-block;
+  font-family: inherit;                     /* берём шрифт страницы (у кнопок по умолчанию свой) */
+  font-size: 12px;
+  text-transform: uppercase;                /* ВСЕ ЗАГЛАВНЫЕ, как в игре */
+  color: var(--white);
+  background: var(--btn);
+  border: 4px solid;
+  border-color: var(--btn-light) var(--btn-dark) var(--btn-dark) var(--btn-light); /* сверху, справа, снизу, слева */
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.pixel-btn:hover  { filter: brightness(1.25); }   /* при наведении светлее */
+.pixel-btn:active { border-color: var(--btn-dark) var(--btn-light) var(--btn-light) var(--btn-dark); }
+.pixel-btn.small  { font-size: 10px; padding: 8px 12px; }
+.pixel-btn.big    { font-size: 16px; padding: 18px 28px; }
+
+/* ---------- ШАПКА ---------- */
+.topbar {
+  position: sticky;                         /* прилипает к верху при прокрутке */
+  top: 0;
+  z-index: 10;                              /* выше остального содержимого */
+  display: flex;                            /* элементы в один ряд */
+  align-items: center;                      /* по центру по вертикали */
+  justify-content: space-between;           /* логотип слева, аккаунт справа */
+  flex-wrap: wrap;                          /* на узком экране переносятся на новую строку */
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--panel);
+  border-bottom: 4px solid var(--frame-line);
+}
+.logo { color: var(--gold); font-size: 14px; }
+.menu { display: flex; gap: 22px; flex-wrap: wrap; }
+.menu a { color: var(--white); font-size: 10px; text-transform: uppercase; }
+.menu a:hover { color: var(--gold); }
+.account { display: flex; align-items: center; gap: 10px; font-size: 10px; }
+#user-name { color: var(--gold); margin-right: 8px; }
+
+/* ---------- ГЛАВНЫЙ ЭКРАН ---------- */
+.hero {
+  text-align: center;
+  padding: 70px 20px 60px;
+}
+.title {
+  font-size: 44px;
+  line-height: 1.3;
+  color: var(--gold);
+  margin: 0 0 16px;
+}
+.subtitle { max-width: 640px; margin: 0 auto 44px; color: var(--white); }
+
+/* ----- Полоска загрузки с рыбкой (как на заставке игры) ----- */
+.loader {
+  position: relative;                       /* рыбка позиционируется относительно этого блока */
+  width: min(560px, 90%);
+  margin: 0 auto 44px;
+  padding-top: 52px;                        /* место над полоской для рыбки */
+}
+.loader-bar {
+  height: 36px;
+  background: var(--btn-dark);
+  border: 4px solid var(--btn-light);
+  padding: 4px;                             /* зазор между рамкой и заполнением */
+}
+.loader-fill {
+  height: 100%;
+  background: var(--gold);
+  width: 0;
+  /* steps(24) = полоска растёт "кирпичиками" (24 шага), а не плавно: так выглядит пиксельнее */
+  animation: fill 4s steps(24) infinite;
+}
+.loader-fish {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 44px;
+  animation: swim 4s steps(24) infinite;    /* то же время и шаги, что у полоски: рыбка плывёт за ней */
+}
+/* @keyframes описывает анимацию: что происходит от 0% до 100% времени */
+@keyframes fill { from { width: 0; }  to { width: 100%; } }
+@keyframes swim { from { left: 0; }   to { left: calc(100% - 44px); } }
+
+.hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.welcome { margin-top: 30px; color: var(--green); }
+
+/* Скриншот под кнопками: коричневая рамка и тёмная тень */
+.hero-shot {
+  display: block;
+  width: min(900px, 100%);
+  margin: 56px auto 0;
+  border: 6px solid var(--frame-line);
+  box-shadow: 8px 8px 0 #0a0603;
+}
+
+/* ---------- БЛОКИ-РАЗДЕЛЫ ---------- */
+.block {
+  max-width: 1000px;
+  margin: 0 auto;                           /* auto по бокам = центрируем блок */
+  padding: 60px 20px;
+}
+.block-title {
+  text-align: center;
+  color: var(--gold);
+  font-size: 24px;
+  margin: 0 0 36px;
+}
+.lead { text-align: center; margin: -12px auto 36px; max-width: 640px; }
+
+/* ---------- КАРТОЧКИ (как плитки статистики в игре) ---------- */
+.cards {
+  display: grid;                            /* сетка */
+  /* auto-fit + minmax: сколько карточек влезет в ряд - столько и будет, минимум 220px шириной */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--frame);
+  border: 4px solid var(--frame-line);
+  padding: 20px;
+  text-align: center;
+}
+.card h3 { color: var(--gold); font-size: 12px; margin: 14px 0 10px; text-transform: uppercase; }
+.card p  { font-size: 10px; margin: 0; }
+.card-icon { height: 56px; width: auto; }   /* высота фиксирована, ширина подстраивается */
+
+/* ---------- ФУНКЦИИ ИГРЫ ----------
+   Две колонки (на телефоне одна). В каждой функции: квадрат с иконкой слева и текст справа. */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));  /* минимум 380px на колонку, иначе перенос в одну */
+  gap: 16px;
+}
+.feature {
+  display: flex;                            /* иконка и текст в один ряд */
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--panel);
+  border: 4px solid var(--frame-line);
+}
+.feature-icon {
+  flex: none;                               /* квадрат с иконкой не сжимается */
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;                      /* иконка по центру квадрата */
+  justify-content: center;
+  background: var(--frame);
+  border: 4px solid var(--frame-line);
+}
+.feature-icon img { max-width: 52px; max-height: 52px; }
+.feature h3 { margin: 0 0 8px; font-size: 11px; color: var(--gold); text-transform: uppercase; }
+.feature p  { margin: 0; font-size: 10px; }
+
+/* ---------- СКИНЫ (карточки как в шкафу) ---------- */
+.skins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.skin {
+  display: flex;
+  flex-direction: column;                   /* всё друг под другом */
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px;
+  background: #2c2c33;                      /* серо-синий фон карточки, как у ещё не купленных скинов */
+  border: 4px solid #4a4a52;
+}
+.skin img { height: 96px; width: auto; }
+.skin-name  { font-size: 10px; color: var(--white); text-transform: uppercase; }
+.skin-price { font-size: 10px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+.skin-price img { height: 16px; }           /* маленькая монетка перед ценой */
+.skin.owned { background: var(--frame); border-color: var(--green); }  /* надетый скин */
+.skin:hover { border-color: var(--gold); }
+
+/* ---------- ГАЛЕРЕЯ СКРИНШОТОВ ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+figure { margin: 0; }                       /* у <figure> по умолчанию есть лишние отступы - убираем */
+.shot {
+  display: block;
+  width: 100%;
+  border: 4px solid var(--frame-line);
+  box-shadow: 6px 6px 0 #0a0603;
+}
+a:hover .shot { border-color: var(--gold); }   /* при наведении рамка золотая */
+figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ---------- СКАЧАТЬ ---------- */
+.download-box { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- ПОДВАЛ ---------- */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 10px;
+  background: var(--panel);
+  border-top: 4px solid var(--frame-line);
+}
+
+/* ---------- ОКНО ВХОДА (как окна в игре) ---------- */
+.modal {
+  position: fixed;                          /* поверх всей страницы, не прокручивается */
+  inset: 0;                                 /* растянуть на весь экран (top/right/bottom/left = 0) */
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);           /* затемнение за окном */
+  padding: 16px;
+}
+.modal-window {
+  position: relative;                       /* чтобы крестик позиционировался относительно окна */
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  padding: 24px;
+}
+.modal-title { color: var(--gold); font-size: 20px; margin: 0 60px 20px 0; }
+
+/* Крестик: синяя квадратная кнопка в углу, как в игре */
+.close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--white);
+  background: var(--btn);
+  border: 4px solid;
+  border-color: var(--btn-light) var(--btn-dark) var(--btn-dark) var(--btn-light);
+  cursor: pointer;
+}
+.close-x:hover { filter: brightness(1.25); }
+
+.tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+.tab {
+  flex: 1;
+  font-family: inherit;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 10px 4px;
+  color: #8f98b8;                           /* неактивная вкладка тусклая */
+  background: var(--btn-dark);
+  border: 4px solid;
+  border-color: var(--btn) var(--btn-dark) var(--btn-dark) var(--btn);
+  cursor: pointer;
+}
+.tab.active {                               /* выбранная вкладка: яркая, как кнопка */
+  color: var(--white);
+  background: var(--btn);
+  border-color: var(--btn-light) var(--btn-dark) var(--btn-dark) var(--btn-light);
+}
+
+.form { display: flex; flex-direction: column; gap: 8px; }   /* поля друг под другом */
+.form label { font-size: 10px; color: var(--gold); text-transform: uppercase; }
+.form input {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 10px;
+  background: var(--frame);
+  color: var(--white);
+  border: 4px solid var(--frame-line);
+  outline: none;                            /* убираем стандартную синюю обводку */
+}
+.form input:focus { border-color: var(--gold); }   /* когда курсор в поле - рамка золотая */
+.form .pixel-btn { margin-top: 12px; }
+.error { color: var(--red); font-size: 10px; min-height: 14px; margin: 4px 0 0; }
+
+/* ---------- ТЕЛЕФОНЫ ----------
+   @media срабатывает только на узком экране (до 600px) и переопределяет размеры */
+@media (max-width: 600px) {
+  .title { font-size: 24px; }
+  .block-title { font-size: 16px; }
+  .pixel-btn.big { font-size: 12px; padding: 14px 18px; }
+  .features { grid-template-columns: 1fr; }    /* на телефоне функции в одну колонку */
+  .topbar { justify-content: center; }
+}
+/* Текст в окне "скоро будет доступно" */
+.modal-text { margin: 0; line-height: 2; color: var(--white); }
